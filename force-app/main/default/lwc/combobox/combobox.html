@@ -1,0 +1,112 @@
+<template>
+    <lightning-card title="Dynamic Object Preview">
+
+        <!-- Generate Preview Button -->
+         <div class="slds-m-around_medium align-right">
+            <button
+                class="generate-preview-btn"
+                label = "Generate Preview"
+                onclick = {handleGeneratePreview}
+                disabled = {isDisabled}
+                >
+                Generate Preview
+            </button>
+         </div>
+        
+        <!-- Object Select Combobox -->
+        <div class="slds-m-around_medium small-container">
+            <!-- <lightning-input
+                label="Select an object"
+                placeholder="Search objects..."
+                value={selectedOption}
+                onchange={handleSearchKeyChange}
+                onfocus={showDropdown}
+                onblur={hideDropdownWithDelay}>
+            </lightning-input>
+            
+            <template if:true={showDropdownList}>
+                <div class="filter-list-box">
+                    <ul>
+                        <template for:each={filteredObjectOptions} for:item="obj">
+                            <li key={obj.value} class="slds-dropdown__item object-list" onclick={selectObject}>
+                                {obj.label}
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </template> -->
+            <lightning-combobox
+                name = "object"
+                label = "Select an object"
+                placeholder = "Search objects..."
+                value = {selectedOption}
+                options = {objectOptions}
+                onchange = {handleObjectChange}>
+            </lightning-combobox>
+        </div>
+        
+
+        <!-- Field Select dual listbox -->
+        <div class="slds-m-around_medium small-container">
+            <lightning-dual-listbox
+                name = "field"
+                label = "Select Fields to Display"
+                source-label = "Available Fields"
+                selected-label = "Selected Fields"
+                options = {fieldOptions}
+                onchange = {handleFieldChange}
+            >
+            </lightning-dual-listbox>
+        </div>
+
+        <br>
+
+        <template if:true = {showData}>
+            <!-- Data Table -->
+            <div class="slds-m-around_medium">
+                <lightning-datatable
+                    key-field = "Id"
+                    data = {data}
+                    columns = {columns}
+                >   
+                </lightning-datatable>
+            </div>
+        </template>
+
+        <!-- Generate Email Preview Modal -->
+        <template if:true={openModal}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container custom-modal-width">
+                    
+                    <!-- Header -->
+                    <header>
+                        <lightning-button-icon
+                            icon-name="utility:close"
+                            variant="bare-inverse"
+                            alternative-text="close"
+                            onclick={closeModal}
+                            class="slds-modal__close"> 
+                        </lightning-button-icon>
+
+                    </header>
+                    <!-- EmailPreview LWC -->
+                    <div class="slds-modal__content slds-p-around_medium slds-modal__content">
+                        <c-email-preview 
+                        selectedrecords={selectedRecords}
+                        selectedfields={selectedFields}
+                        selectedobject={selectedOption}
+                        pdfurl={pdfUrl}
+                        recordids={recordId}
+                        >
+                    </c-email-preview>
+                    </div>
+                    
+                </div>
+            </section>
+            <!-- Backdrop -->
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+
+    </lightning-card>
+</template>

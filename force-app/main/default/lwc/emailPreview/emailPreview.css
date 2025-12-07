@@ -1,0 +1,37 @@
+.to-row {
+    display: flex;
+    align-items: center;         
+    padding: 10px;
+    gap: 10px;
+}
+
+.to-label {
+    font-weight: 600;
+    width: 60px;         
+}
+
+.to-input {
+    width: 50%;
+}
+.message {
+    margin: 10px;
+}
+.box{
+    font-weight: 500;
+    margin-top: 10px;
+    font-size: medium;
+}
+.table-format{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 10px;
+}
+.table-format > * {
+    flex: 1 1 calc(50% - 10px); /* Two columns */
+    box-sizing: border-box;
+}
+.pdf-container{
+    height: 150px;
+
+}

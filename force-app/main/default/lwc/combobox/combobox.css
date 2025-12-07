@@ -1,0 +1,70 @@
+*{
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.small-container {
+    position: relative; /* Important for dropdown positioning */
+    width: 50%;       /* fixed width for consistency */
+    margin-bottom: 1rem;
+}
+
+.filter-list-box {
+    position: absolute;  /* Make it appear below input */
+    top: 100%;           /* Just below input */
+    left: 0;
+    width: 100%;         /* Match input width */
+    z-index: 10;         /* Above other elements */
+    background: white;
+    border: 1px solid #d8dde6;
+    border-radius: 0.25rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    max-height: 200px;   /* Scroll if too long */
+    overflow-y: auto;
+}
+
+.object-list {
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+}
+
+.object-list:hover {
+    background-color: #f4f6f9;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.align-right {
+    text-align: right;
+    margin-right: 50px;
+}
+
+.lightning-input input {
+    width: 100%;
+}
+
+.generate-preview-btn {
+    background-color: #6385a6;
+    color: white;
+    font-weight: bold;
+    font-size: larger;
+    border: none;
+    border-radius: 8px;
+    padding: 0.7rem 2.2rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.generate-preview-btn:hover {
+    background-color: #7a9ebc;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.custom-modal-width {
+    max-width: 70% !important; /* make modal take 90% of viewport width */
+    width: 90% !important;
+}
+
+/* Optional: increase height too if needed */
+.slds-modal__content {
+    max-height: 80vh; /* 80% of viewport height */
+    overflow-y: auto;
+}
